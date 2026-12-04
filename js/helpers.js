@@ -60,3 +60,12 @@ function printNamesExcept(list, category) {
 	}
 	console.log(list[i].name);
 }
+
+// Calculates and returns the total quantity of items in an order.
+function sumQuantities(order) {
+	var totalQty = 0;
+	for(var i = 0; i < order.items.length; i++){
+		totalQty += order.items[i].qty;
+	}
+	return totalQty;
+}
