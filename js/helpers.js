@@ -69,3 +69,17 @@ function sumQuantities(order) {
 	}
 	return totalQty;
 }
+
+// Calculates and returns the total price of all items in an order.
+function orderTotal(order, list) {
+	var total = 0;
+	
+	for(var i = 0; i < order.items.length; i++){
+		for(var j = 0; j < list.length; j++){
+			if(order.items[i].productId === list[j].id){
+				total += order.items[i].qty * list[j].price;
+			}
+		}
+	}
+	return total;
+}
