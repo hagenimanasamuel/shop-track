@@ -16,7 +16,7 @@ console.log(typeof categoriesCount);
 
 //function to convert value to number and return 0 if the result is NaN
 function toNumber(value) {
-    if(value === null || value === undefined || value === "" || value.length === 0) return 0; // Return 0 if the value is null, undefined, empty string, or has length 0 for guarding the next logics to not throw an error
+    if (value === null || value === undefined || value === "" || value.length === 0) return 0; // Return 0 if the value is null, undefined, empty string, or has length 0 for guarding the next logics to not throw an error
     var cleanValue = value.length > 0 ? value.replaceAll(" ", "") : ""; // Remove all spaces from the value
     var num = cleanValue.includes(",") ? Number(cleanValue.replace(",", "")) : Number(cleanValue);
     return isNaN(num) ? 0 : num;
@@ -39,3 +39,20 @@ function isEmpty(value) {
 console.log(isEmpty(""));
 console.log(isEmpty(null));
 console.log(isEmpty(124));
+
+//function to explain comparisons
+console.log("Explaining comparisons:");
+function explainComparisons() {
+    console.log(0 == "");            // because == performs type coercion, it converts the empty string to 0, so 0 == 0 is true
+    console.log(0 === "");           // because === checks for both values and types, 0 is a number and "" is a string, so this is false
+    console.log(null == undefined);  // because == considers null and undefined equal, so this is true
+    console.log(null === undefined); // because === checks for both values and types, null (Null type) and undefined (Undefined type) are different types, so this is false
+    console.log("5" * "2");          // because * operator converts both strings to numbers, so "5" * "2" becomes 5 * 2 which is 10
+    console.log("5" + 2);            // because + operator with a string performs string concatenation, so "5" + 2 becomes "5" + "2" which is "52"
+    console.log(typeof null);        // because typeof null returns "object" due to a historical bug in JavaScript, so this is "object"
+    console.log(NaN == NaN);         // because NaN is not equal to anything, including itself, so this is false
+    console.log(1 < 2 < 3);          // because < operator is left-associative, so this is evaluated as (1 < 2) < 3, which is true < 3 and then true converted to 1 and becomes 1 < 3, which is true
+    console.log(3 > 2 > 1);          // false: evaluated left-to-right as (3 > 2) > 1 -- true > 1 -- 1 > 1 -- false
+}
+
+explainComparisons();
