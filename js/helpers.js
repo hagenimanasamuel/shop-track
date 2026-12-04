@@ -1,6 +1,6 @@
 //returns the discount rate based on the customer's tier
 function getDiscountRate(tier) {
-	switch (tier){
+	switch (tier) {
 		case "gold":
 			return 0.10;
 		case "silver":
@@ -13,14 +13,14 @@ function getDiscountRate(tier) {
 }
 
 // Returns the appropriate stock status based on the available quantity of a product.
-function stockLabel (stock) {
-	if (stock < 0){
+function stockLabel(stock) {
+	if (stock < 0) {
 		return "Invalid stock";
-	} else if (stock === 0){
+	} else if (stock === 0) {
 		return "Out of stock";
 	} else if (stock >= 1 && stock <= 5) {
 		return "Low stock";
-	} else if (stock <=20) {
+	} else if (stock <= 20) {
 		return "In stock";
 	} else {
 		return "Plenty";
@@ -31,9 +31,9 @@ function stockLabel (stock) {
 function countInStock(list) {
 	var counter = 0;
 
-	for(var i = 0; i < list.length; i ++){
-		if(list[i].stock > 0){
-			counter ++;
+	for (var i = 0; i < list.length; i++) {
+		if (list[i].stock > 0) {
+			counter++;
 		}
 	}
 	return counter;
@@ -42,11 +42,21 @@ function countInStock(list) {
 // Finds and returns the first product with zero stock, or null if none is found.
 function findFirstOutOfStock(list) {
 	var firstProduct = null;
-	for(var i = 0; i < list.length; i++){
-		if(list[i].stock === 0){
+	for (var i = 0; i < list.length; i++) {
+		if (list[i].stock === 0) {
 			firstProduct = list[i];
 			break;
 		}
 	}
 	return firstProduct;
+}
+
+// Prints the names of products that do not belong to the specified category.
+function printNamesExcept(list, category) {
+	for (var i = 0; i < list.length; i++) {
+		if (list[i].category === category) {
+			continue;
+		}
+	}
+	console.log(list[i].name);
 }
