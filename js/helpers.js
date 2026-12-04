@@ -26,3 +26,27 @@ function stockLabel (stock) {
 		return "Plenty";
 	}
 }
+
+// Counts and returns the number of products that have stock greater than zero.
+function countInStock(list) {
+	var counter = 0;
+
+	for(var i = 0; i < list.length; i ++){
+		if(list[i].stock > 0){
+			counter ++;
+		}
+	}
+	return counter;
+}
+
+// Finds and returns the first product with zero stock, or null if none is found.
+function findFirstOutOfStock(list) {
+	var firstProduct = null;
+	for(var i = 0; i < list.length; i++){
+		if(list[i].stock === 0){
+			firstProduct = list[i];
+			break;
+		}
+	}
+	return firstProduct;
+}
