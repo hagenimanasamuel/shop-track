@@ -13,3 +13,13 @@ console.log(typeof isOpen);
 console.log(typeof manager);
 console.log(typeof nextPromo);
 console.log(typeof categoriesCount);
+
+//function to convert value to number and return 0 if the result is NaN
+function toNumber(value) {
+    var cleanValue = value.replaceAll(" ", ""); // Remove all spaces from the value
+    var num = cleanValue.includes(",") ? Number(cleanValue.replace(",", "")) : Number(cleanValue);
+    return isNaN(num) ? 0 : num;
+}
+
+//testing the function with different values
+console.log(toNumber(""));
