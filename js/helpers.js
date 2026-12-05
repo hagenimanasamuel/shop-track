@@ -64,7 +64,7 @@ function printNamesExcept(list, category) {
 // Calculates and returns the total quantity of items in an order.
 function sumQuantities(order) {
 	var totalQty = 0;
-	for(var i = 0; i < order.items.length; i++){
+	for (var i = 0; i < order.items.length; i++) {
 		totalQty += order.items[i].qty;
 	}
 	return totalQty;
@@ -73,10 +73,10 @@ function sumQuantities(order) {
 // Calculates and returns the total price of all items in an order.
 function orderTotal(order, list) {
 	var total = 0;
-	
-	for(var i = 0; i < order.items.length; i++){
-		for(var j = 0; j < list.length; j++){
-			if(order.items[i].productId === list[j].id){
+
+	for (var i = 0; i < order.items.length; i++) {
+		for (var j = 0; j < list.length; j++) {
+			if (order.items[i].productId === list[j].id) {
 				total += order.items[i].qty * list[j].price;
 			}
 		}
@@ -86,16 +86,16 @@ function orderTotal(order, list) {
 
 // Counts down from the given number and prints "Sold out!" when finished.
 function countdownStock(n) {
-	while(n > 0){
+	while (n > 0) {
 		console.log(n);
 		n--;
 	}
-	console.log("Sold out!");s
+	console.log("Sold out!"); s
 }
 
 // Keeps asking the user for a number between 1 and 10 until a valid number is entered.
 function askUntilValid() {
-	do{
+	do {
 		var number = Number(prompt("Enter a number between 1 and 10: "));
 	} while (isNaN(number) || number < 1 || number > 10);
 
@@ -104,13 +104,13 @@ function askUntilValid() {
 
 // Prints an n × n multiplication table using nested for loops.
 function multiplicationTable(n) {
-    for (var i = 1; i <= n; i++) {
+	for (var i = 1; i <= n; i++) {
 		var row = "";
-		for(var j = 1; j <= n; j++){
+		for (var j = 1; j <= n; j++) {
 			row += (i * j) + " ";
 		}
 		console.log(row);
-    }
+	}
 }
 
 // Formats a number as Rwandan francs with manually added thousands separators.
@@ -118,13 +118,24 @@ function formatPrice(amount) {
 	var amountString = String(amount);
 	var formatted = "";
 
-	for (var i = 0; i < amountString.length; i++){
-		if(amountString.length > 3 && i === amountString.length-3){
+	for (var i = 0; i < amountString.length; i++) {
+		if (amountString.length > 3 && i === amountString.length - 3) {
 			formatted += ",";
 		}
-		 formatted += amountString[i];
+		formatted += amountString[i];
 	}
-	
+
 	return "RWF " + formatted;
 }
 
+// Converts a date from YYYY-MM-DD format to DD Mon YYYY format.
+function formatDate(dateString) {
+	var parts = dateString.split("-");
+
+	var months = [
+		"Jan", "Feb", "Mar", "Apr", "May", "Jun",
+		"Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+	];
+
+	return parts[2] + " " + months[parts[1] - 1] + " " + parts[0];
+}
