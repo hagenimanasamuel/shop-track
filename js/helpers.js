@@ -211,3 +211,32 @@ function once(fn) {
 		}
 	};
 }
+
+
+// Declares a global variable.
+var message = "I am global";
+
+// Demonstrates global and local scope.
+function showScope() {
+	// Declares a local variable with the same name as the global variable.
+	var message = "I am local";
+
+	// Prints the local variable.
+	console.log(message);
+}
+
+// Calls the function.
+showScope();
+
+// Demonstrates what happens when we forget to use var.
+function changeMessage() {
+	// Changes the existing global variable without declaring a new variable.
+	message = "I am changed";
+	console.log(message);
+}
+
+// Calls the function.
+changeMessage();
+
+// Prints the updated global variable.
+console.log(message);
