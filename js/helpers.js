@@ -163,3 +163,13 @@ function repeat(fn, times) {
 		fn (i);
     }
 }
+
+// Applies a given function to every item in a list and returns a new list.
+function applyToEach(list, fn) {
+	var newList = [];
+
+	for(var i = 0; i < list.length; i++){
+		newList.push(fn(list[i]));
+	}
+	return newList;
+}
