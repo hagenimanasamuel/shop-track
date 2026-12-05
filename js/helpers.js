@@ -139,3 +139,11 @@ function formatDate(dateString) {
 
 	return parts[2] + " " + months[parts[1] - 1] + " " + parts[0];
 }
+
+// Converts text into a lowercase with hyphens.
+function slugify(text) {
+	var lowerText = text.toLowerCase().trim();
+	var words = lowerText.split(" ");
+
+	return words.join("-");
+}
