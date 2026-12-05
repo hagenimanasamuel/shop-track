@@ -112,3 +112,19 @@ function multiplicationTable(n) {
 		console.log(row);
     }
 }
+
+// Formats a number as Rwandan francs with manually added thousands separators.
+function formatPrice(amount) {
+	var amountString = String(amount);
+	var formatted = "";
+
+	for (var i = 0; i < amountString.length; i++){
+		if(amountString.length > 3 && i === amountString.length-3){
+			formatted += ",";
+		}
+		 formatted += amountString[i];
+	}
+	
+	return "RWF " + formatted;
+}
+
