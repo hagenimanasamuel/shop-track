@@ -156,3 +156,10 @@ function sumAll() {
 	}
 	return total;
 }
+
+// Calls a given function repeatedly for the specified number of times.
+function repeat(fn, times) {
+    for (var i = 0; i < times; i++) {
+		fn (i);
+    }
+}
