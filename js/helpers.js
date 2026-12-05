@@ -173,3 +173,13 @@ function applyToEach(list, fn) {
 	}
 	return newList;
 }
+
+// Creates an ID generator that increases its counter each time it is called.
+function createIdGenerator(prefix) {
+    var counter = 5;
+
+    return function() {
+		counter++;
+		return prefix + String(counter).padStart(3, "0");
+    };
+}
