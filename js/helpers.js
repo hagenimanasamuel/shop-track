@@ -147,3 +147,12 @@ function slugify(text) {
 
 	return words.join("-");
 }
+
+// Adds together any number of arguments passed to the function.
+function sumAll() {
+	var total = 0;
+	for(var i = 0; i < arguments.length; i++){
+		total += arguments[i];
+	}
+	return total;
+}
