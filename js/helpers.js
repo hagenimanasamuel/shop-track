@@ -151,7 +151,7 @@ function slugify(text) {
 // Adds together any number of arguments passed to the function.
 function sumAll() {
 	var total = 0;
-	for(var i = 0; i < arguments.length; i++){
+	for (var i = 0; i < arguments.length; i++) {
 		total += arguments[i];
 	}
 	return total;
@@ -159,16 +159,16 @@ function sumAll() {
 
 // Calls a given function repeatedly for the specified number of times.
 function repeat(fn, times) {
-    for (var i = 0; i < times; i++) {
-		fn (i);
-    }
+	for (var i = 0; i < times; i++) {
+		fn(i);
+	}
 }
 
 // Applies a given function to every item in a list and returns a new list.
 function applyToEach(list, fn) {
 	var newList = [];
 
-	for(var i = 0; i < list.length; i++){
+	for (var i = 0; i < list.length; i++) {
 		newList.push(fn(list[i]));
 	}
 	return newList;
@@ -176,10 +176,38 @@ function applyToEach(list, fn) {
 
 // Creates an ID generator that increases its counter each time it is called.
 function createIdGenerator(prefix) {
-    var counter = 5;
+	var counter = 5;
 
-    return function() {
+	return function () {
 		counter++;
 		return prefix + String(counter).padStart(3, "0");
-    };
+	};
+}
+
+// Creates a counter with increment, decrement, and getValue methods.
+function makeCounter() {
+	var count = 0;
+	return {
+		increment: function () {
+			count++;
+		},
+		decrement: function () {
+			count--;
+		},
+		getValue: function () {
+			return count;
+		}
+
+	}
+}
+
+// Returns a function that executes the given function only once.
+function once(fn) {
+	var hasRun = false;
+	return function () {
+		if (hasRun === false) {
+			fn();
+			hasRun = true;
+		}
+	};
 }
