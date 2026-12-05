@@ -101,3 +101,14 @@ function askUntilValid() {
 
 	return number;
 };
+
+// Prints an n × n multiplication table using nested for loops.
+function multiplicationTable(n) {
+    for (var i = 1; i <= n; i++) {
+		var row = "";
+		for(var j = 1; j <= n; j++){
+			row += (i * j) + " ";
+		}
+		console.log(row);
+    }
+}
