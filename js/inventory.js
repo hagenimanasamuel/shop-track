@@ -125,3 +125,14 @@ function mostExpensive(list) {
 	}
 	return expensiveProduct;
 }
+
+// Returns a copied list with the stock of the specified product increased.
+function restock(list, id, qty) {
+	var copiedList = list.slice();
+	for(var i = 0; i < copiedList.length; i++){
+		if(copiedList[i].id === id){
+			copiedList[i].stock += qty;
+		}
+	}
+	return copiedList;
+}
