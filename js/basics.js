@@ -55,4 +55,38 @@ function explainComparisons() {
     console.log(3 > 2 > 1);          // false: evaluated left-to-right as (3 > 2) > 1 -- true > 1 -- 1 > 1 -- false
 }
 
+
 explainComparisons();
+
+
+//calling the function before declaring it to demonstrate hoisting
+console.log("Calling hoisted function:");
+hoistedFunction();
+
+/*
+Case 1: function declaration.
+We call hoistedFunction() before the line where it is declared.
+This works because a function declaration is hoisted together with
+its body to the top of the scope, so the function already exists
+when the call runs. Output: "This function is hoisted!"
+*/
+
+function hoistedFunction() {
+    console.log("This function is hoisted!");
+}
+
+//calling the function expression before declaring it to demonstrate how hoisting does not work with function expressions
+console.log("Calling function expression before declaration:");
+functionExpression();
+
+/*
+Case 2: function expression.
+We call functionExpression() before the assignment runs.
+This throws "TypeError: functionExpression is not a function" because
+only the var name is hoisted, and at that point it is undefined.
+The function value is only assigned on the line below, so the call
+has to come after the assignment to work.
+*/
+var functionExpression = function() {
+    console.log("This is a function expression!");
+};
