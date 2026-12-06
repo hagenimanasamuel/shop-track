@@ -1,0 +1,12 @@
+// Some array methods change the original array, meaning the existing array is modified.
+// Examples: push() adds an item, splice() adds or removes items, sort() arranges items, and reverse() reverses their order.
+
+// Other array methods return a new array without changing the original array.
+// Examples: slice() copies items, concat() combines arrays, map() transforms items, and filter() selects items that meet a condition.
+
+// Returns products that have stock greater than zero.
+function getInStock(list) {
+	return list.filter(function (item){
+		return item.stock > 0;
+	});
+}
