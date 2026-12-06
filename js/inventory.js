@@ -10,3 +10,10 @@ function getInStock(list) {
 		return item.stock > 0;
 	});
 }
+
+// Returns products with stock above zero and at or below the given threshold.
+function getLowStock(list, threshold = 5) {
+	return list.filter(function (item){
+		return item.stock > 0 && item.stock <= threshold;
+	});
+}
