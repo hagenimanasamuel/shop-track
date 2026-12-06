@@ -35,7 +35,7 @@ function getNames(list) {
 
 // Calculates the total value of all products currently in stock.
 function totalInventoryValue(list) {
-	return list.reduce(function(total, item){
+	return list.reduce(function (total, item) {
 		return total + (item.price * item.stock);
 	}, 0);
 }
@@ -44,7 +44,7 @@ function totalInventoryValue(list) {
 function groupByCategory(list) {
 	var groups = {};
 	list.forEach(function (item) {
-		if(!groups[item.category]){
+		if (!groups[item.category]) {
 			groups[item.category] = [];
 		}
 		groups[item.category].push(item);
@@ -56,9 +56,9 @@ function groupByCategory(list) {
 function allTags(list) {
 	var tags = [];
 
-	list.forEach(function (item){
-		item.tags.forEach(function(tag){
-			if(tags.indexOf(tag) === -1) {
+	list.forEach(function (item) {
+		item.tags.forEach(function (tag) {
+			if (tags.indexOf(tag) === -1) {
 				tags.push(tag);
 			}
 		});
@@ -69,12 +69,23 @@ function allTags(list) {
 
 // Sorts products by price and returns a new array without changing the original.
 function sortByPrice(list, direction) {
-	var sorted = list.slice().sort(function(a,b){
-		if(direction === "asc"){
+	var sorted = list.slice().sort(function (a, b) {
+		if (direction === "asc") {
 			return a.price - b.price;
 		} else {
 			return b.price - a.price;
 		}
 	});
 	return sorted;
+}
+
+// Searches products by name or tags without considering letter case.
+function search(list, query) {
+	var searchItem = query.toLowerCase();
+
+	return list.filter(function (item) {
+		return item.name.toLowerCase().includes(searchItem) || item.tags.some(function (tag) {
+			return tag.toLowerCase().includes(searchItem);
+		});
+	})
 }
