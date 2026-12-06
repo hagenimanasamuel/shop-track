@@ -89,3 +89,17 @@ function search(list, query) {
 		});
 	})
 }
+
+// Checks whether at least one product belongs to the given category.
+function hasCategory(list, category) {
+	return list.some(function(item) {
+		return item.category === category;
+	});
+}
+
+// Checks whether every product costs at or below the maximum price
+function allAffordable(list, maxPrice) {
+	return list.every(function(item) {
+		return item.price <= maxPrice;
+	});
+}
