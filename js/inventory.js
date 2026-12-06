@@ -6,24 +6,29 @@
 
 // Returns products that have stock greater than zero.
 function getInStock(list) {
-	return list.filter(function (item){
+	return list.filter(function (item) {
 		return item.stock > 0;
 	});
 }
 
 // Returns products with stock above zero and at or below the given threshold.
 function getLowStock(list, threshold = 5) {
-	return list.filter(function (item){
+	return list.filter(function (item) {
 		return item.stock > 0 && item.stock <= threshold;
 	});
 }
 
 // Finds and returns a product by its ID, or null if it does not exist.
 function findById(list, id) {
-	for(var i = 0; i < list.length; i++){
-		if(list[i].id === id){
+	for (var i = 0; i < list.length; i++) {
+		if (list[i].id === id) {
 			return list[i];
 		}
 	}
 	return null;
+}
+
+// Returns a new array containing only the product names.
+function getNames(list) {
+	return list.map(function (item) { return item.name });
 }
