@@ -136,3 +136,15 @@ function restock(list, id, qty) {
 	}
 	return copiedList;
 }
+
+// Returns a copied list with the product matching the given ID removed.
+function removeProduct(list, id) {
+	var copiedList = list.slice();
+	for(var i= 0; i < copiedList.length; i++){
+		if(copiedList[i].id === id){
+			copiedList.splice(i,1);
+			break;
+		}
+	}
+	return copiedList;
+}
