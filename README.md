@@ -1,2 +1,3 @@
-# shop-track
-Shop management system for helping shop keepers to manage their shops...
+# Comparison between == and ===
+
+== checks if two values are equal but it changes their type first if they are different, while === checks both the value and the type and does not change anything. Most people just use === all the time because == can give you weird results that look wrong. For example "" == 0 gives true because the empty string gets turned into the number 0, but "" === 0 gives false which is what you would expect. Same thing with "0" == false which is also true, and that surprises a lot of people. So the safe habit is to just use === unless you really know why you need ==.
