@@ -103,3 +103,25 @@ function allAffordable(list, maxPrice) {
 		return item.price <= maxPrice;
 	});
 }
+
+// Returns the product with the lowest price.
+function cheapest(list) {
+	var cheapestProduct = list[0];
+	for(var i = 1; i < list.length; i++){
+		if(list[i].price < cheapestProduct.price){
+			cheapestProduct = list[i];
+		}
+	}
+	return cheapestProduct;
+}
+
+// Returns the product with the greatest price.
+function mostExpensive(list) {
+	var expensiveProduct = list[0];
+	for(var i = 1; i < list.length; i++){
+		if(list[i].price > expensiveProduct.price){
+			expensiveProduct = list[i];
+		}
+	}
+	return expensiveProduct;
+}
