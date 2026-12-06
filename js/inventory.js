@@ -39,3 +39,15 @@ function totalInventoryValue(list) {
 		return total + (item.price * item.stock);
 	}, 0);
 }
+
+// Groups products into arrays based on their categories.
+function groupByCategory(list) {
+	var groups = {};
+	list.forEach(function (item) {
+		if(!groups[item.category]){
+			groups[item.category] = [];
+		}
+		groups[item.category].push(item);
+	});
+	return groups;
+}
