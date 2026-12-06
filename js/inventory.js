@@ -17,3 +17,13 @@ function getLowStock(list, threshold = 5) {
 		return item.stock > 0 && item.stock <= threshold;
 	});
 }
+
+// Finds and returns a product by its ID, or null if it does not exist.
+function findById(list, id) {
+	for(var i = 0; i < list.length; i++){
+		if(list[i].id === id){
+			return list[i];
+		}
+	}
+	return null;
+}
