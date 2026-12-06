@@ -32,3 +32,10 @@ function findById(list, id) {
 function getNames(list) {
 	return list.map(function (item) { return item.name });
 }
+
+// Calculates the total value of all products currently in stock.
+function totalInventoryValue(list) {
+	return list.reduce(function(total, item){
+		return total + (item.price * item.stock);
+	}, 0);
+}
