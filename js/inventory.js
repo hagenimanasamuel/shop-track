@@ -51,3 +51,18 @@ function groupByCategory(list) {
 	});
 	return groups;
 }
+
+// Collects all unique product tags and returns them alphabetically.
+function allTags(list) {
+	var tags = [];
+
+	list.forEach(function (item){
+		item.tags.forEach(function(tag){
+			if(tags.indexOf(tag) === -1) {
+				tags.push(tag);
+			}
+		});
+	});
+
+	return tags.sort();
+}
