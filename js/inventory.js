@@ -66,3 +66,15 @@ function allTags(list) {
 
 	return tags.sort();
 }
+
+// Sorts products by price and returns a new array without changing the original.
+function sortByPrice(list, direction) {
+	var sorted = list.slice().sort(function(a,b){
+		if(direction === "asc"){
+			return a.price - b.price;
+		} else {
+			return b.price - a.price;
+		}
+	});
+	return sorted;
+}
