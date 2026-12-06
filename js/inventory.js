@@ -92,14 +92,14 @@ function search(list, query) {
 
 // Checks whether at least one product belongs to the given category.
 function hasCategory(list, category) {
-	return list.some(function(item) {
+	return list.some(function (item) {
 		return item.category === category;
 	});
 }
 
 // Checks whether every product costs at or below the maximum price
 function allAffordable(list, maxPrice) {
-	return list.every(function(item) {
+	return list.every(function (item) {
 		return item.price <= maxPrice;
 	});
 }
@@ -107,8 +107,8 @@ function allAffordable(list, maxPrice) {
 // Returns the product with the lowest price.
 function cheapest(list) {
 	var cheapestProduct = list[0];
-	for(var i = 1; i < list.length; i++){
-		if(list[i].price < cheapestProduct.price){
+	for (var i = 1; i < list.length; i++) {
+		if (list[i].price < cheapestProduct.price) {
 			cheapestProduct = list[i];
 		}
 	}
@@ -118,8 +118,8 @@ function cheapest(list) {
 // Returns the product with the greatest price.
 function mostExpensive(list) {
 	var expensiveProduct = list[0];
-	for(var i = 1; i < list.length; i++){
-		if(list[i].price > expensiveProduct.price){
+	for (var i = 1; i < list.length; i++) {
+		if (list[i].price > expensiveProduct.price) {
 			expensiveProduct = list[i];
 		}
 	}
@@ -129,8 +129,8 @@ function mostExpensive(list) {
 // Returns a copied list with the stock of the specified product increased.
 function restock(list, id, qty) {
 	var copiedList = list.slice();
-	for(var i = 0; i < copiedList.length; i++){
-		if(copiedList[i].id === id){
+	for (var i = 0; i < copiedList.length; i++) {
+		if (copiedList[i].id === id) {
 			copiedList[i].stock += qty;
 		}
 	}
@@ -140,10 +140,31 @@ function restock(list, id, qty) {
 // Returns a copied list with the product matching the given ID removed.
 function removeProduct(list, id) {
 	var copiedList = list.slice();
-	for(var i= 0; i < copiedList.length; i++){
-		if(copiedList[i].id === id){
-			copiedList.splice(i,1);
+	for (var i = 0; i < copiedList.length; i++) {
+		if (copiedList[i].id === id) {
+			copiedList.splice(i, 1);
 			break;
+		}
+	}
+	return copiedList;
+}
+
+// Returns a new list with the given product added at the end.
+function addProduct(list, product) {
+	var newList = list.concat(product);
+	return newList;
+}
+
+// Sorts products by stock quantity in ascending order using Bubble Sort.
+function bubbleSortByStock(list) {
+	var copiedList = list.slice();
+	for (var i = 0; i < copiedList.length - 1; i++) {
+		for (var j = 0; j < copiedList.length - 1-i; j++) {
+			if(copiedList[j].stock > copiedList[j+1].stock){
+				var temp = copiedList[j];
+				copiedList[j] = copiedList[j+1];
+				copiedList[j+1] = temp;
+			}
 		}
 	}
 	return copiedList;
