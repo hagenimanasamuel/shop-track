@@ -1,8 +1,8 @@
 var customers = [
-  { id: "C001", name: "Aline Uwase", email: "aline@example.com", tier: "gold", address: { city: "Kigali", district: "Gasabo" } },
-  { id: "C002", name: "Eric Mugisha", email: "eric@example.com", tier: "silver", address: { city: "Kigali", district: "Kicukiro" } },
-  { id: "C003", name: "Diane Ishimwe", email: "  diane@example.com ", tier: "bronze", address: { city: "Musanze" } },
-  { id: "C004", name: "Patrick Niyonzima", email: "PATRICK@EXAMPLE.COM", tier: "gold" }
+    { id: "C001", name: "Aline Uwase", email: "aline@example.com", tier: "gold", address: { city: "Kigali", district: "Gasabo" } },
+    { id: "C002", name: "Eric Mugisha", email: "eric@example.com", tier: "silver", address: { city: "Kigali", district: "Kicukiro" } },
+    { id: "C003", name: "Diane Ishimwe", email: "  diane@example.com ", tier: "bronze", address: { city: "Musanze" } },
+    { id: "C004", name: "Patrick Niyonzima", email: "PATRICK@EXAMPLE.COM", tier: "gold" }
 ];
 
 // var i;
@@ -386,4 +386,36 @@ If nothing matches, we return null.
 
 */
 
-console.log(findCustomerByEmail(customers, "aline@example.com"));
+// console.log(findCustomerByEmail(customers, "aline@example.com"));
+// console.log(findCustomerByEmail(customers, "  PATRICK@example.com  "));
+
+
+/*
+Counts customers per tier and returns an object like
+{ gold: 2, silver: 1, bronze: 1 }.
+*/
+function customersByTier(list) {
+    var counts = {};
+    var i;
+
+    /*
+    We loop over the list. For each customer, we look at
+    customer.tier. If that tier is not in the counts object
+    yet, we set it to 0 first. Then we add 1.
+ */
+
+    for (i = 0; i < list.length; i++) {
+        var tier = list[i].tier;
+
+        // Checking "is it undefined" is how we know a tier is new. We cannot check "if it is falsy" because 0 is falsy and we would reset the count by accident.
+        if (counts[tier] === undefined) {
+            counts[tier] = 0;
+        }
+
+        counts[tier] = counts[tier] + 1;
+    }
+
+    return counts;
+}
+
+console.log(customersByTier(customers));
