@@ -57,3 +57,28 @@ function describeCustomer(customer) {
 
     return result;
 }
+
+/*
+This function cleans up an email address.
+
+Two things we fix:
+1. Remove spaces from the start and end.
+   We use trim() for that. trim() only removes
+   spaces at the edges, not in the middle.
+2. Make everything lowercase.
+   We use toLowerCase() for that.
+
+So "  PATRICK@EXAMPLE.COM " becomes "patrick@example.com".
+
+We do trim() first, then toLowerCase().
+The order doesn't really matter here, but trim first
+is cleaner because then we work on the real email.
+*/
+
+function normalizeEmail(email) {
+    var cleaned = email.trim();
+    var lower = cleaned.toLowerCase();
+    return lower;
+}
+
+console.log(normalizeEmail("  PATRICK@EXAMPLE.COM "));
