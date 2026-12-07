@@ -187,4 +187,39 @@ function getInitials(name) {
     return initName;
 }
 
-console.log(getInitials("Aline Uwase"))
+// console.log(getInitials("Aline Uwase"))
+
+
+/*
+We want to count how many keys belong directly to obj.
+
+We use for...in to loop over keys. But for...in also
+walks up the prototype chain, so it can see keys the
+object didn't set itself. That's why on every loop we
+check hasOwnProperty - we only count a key if it truly
+belongs to obj.
+
+We call it as Object.prototype.hasOwnProperty.call(obj, key)
+instead of obj.hasOwnProperty(key). This is the safe form.
+If obj had its own key named "hasOwnProperty", calling
+obj.hasOwnProperty would break, but the prototype form
+never breaks.
+
+We start count at 0 and add 1 for each own key we find.
+*/
+function countKeys(obj) {
+    var count = 0;
+    var key;
+
+    for (key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            count = count + 1;
+        }
+    }
+
+    return count;
+}
+
+console.log(countKeys({ a: 1, b: 2, c: 3 })); 
+// console.log(countKeys({}));                 
+// console.log(countKeys({ name: "Aline" }));     
