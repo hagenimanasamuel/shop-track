@@ -334,7 +334,7 @@ var product = { id: "P001" };
 
 var dynamicKey = "price";
 addKey(product, dynamicKey, 15000);
-console.log(product);
+// console.log(product);
 
 /*
 We use bracket notation: obj[key] = value.
@@ -418,7 +418,7 @@ function customersByTier(list) {
     return counts;
 }
 
-console.log(customersByTier(customers));
+// console.log(customersByTier(customers));
 
 
 
@@ -433,3 +433,48 @@ function toJsonString(obj) {
     return JSON.stringify(obj, null, 2);
 }
 
+/*
+Turns a JSON text back into an object.
+
+If the text is broken, JSON.parse will throw an error.
+We catch the error and return null so our program
+does not stop.
+*/
+function fromJsonString(str) {
+    try {
+        return JSON.parse(str);
+    } catch (err) {
+        return null;
+    }
+}
+
+
+// console.log(toJsonString({ id: "P001", name: "Mouse" }));
+// console.log(toJsonString({ a: 1, b: undefined }));
+// var back = fromJsonString('{"id":"P001","name":"Mouse"}');
+// console.log(back);
+// console.log(fromJsonString("not valid json"));
+
+/*
+JSON can only hold simple values: text, numbers, true/false,
+null, arrays and objects. It cannot hold undefined or functions.
+
+So JSON.stringify does this:
+
+1. In an object, undefined is removed with its key.
+   { a: 1, b: undefined } becomes { "a": 1 }
+
+2. In an array, undefined becomes null.
+   [1, undefined, 3] becomes [1, null, 3]
+
+3. A function in an object is removed with its key.
+   { a: 1, fn: function(){} } becomes { "a": 1 }
+
+4. A function in an array becomes null.
+   [1, function(){}, 3] becomes [1, null, 3]
+
+5. If the whole thing is undefined or a function,
+   the result is undefined, not text.
+   JSON.stringify(undefined) becomes undefined
+   JSON.stringify(function(){}) becomes undefined
+*/
