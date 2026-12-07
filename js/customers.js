@@ -176,3 +176,15 @@ function isValidEmail(email) {
     // all checks passed
     return true;
 }
+
+// console.log(isValidEmail(" aline@example.com"));
+
+//function for getting the initial name by combining the all first letter in whole names after space
+
+function getInitials(name) {
+    var arrName = name.split(" ");
+    var initName = arrName.map(n => n[0]).join("");
+    return initName;
+}
+
+console.log(getInitials("Aline Uwase"))
