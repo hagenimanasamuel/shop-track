@@ -258,3 +258,66 @@ function pick(obj, keys) {
 
     return result;
 }
+
+
+// var product = {
+//     id: "P001",
+//     name: "Wireless Mouse",
+//     category: "accessories",
+//     price: 15000,
+//     stock: 25,
+//     tags: ["wireless", "usb"]
+// };
+
+// console.log(pick(product, ["id", "stock"]));
+
+
+/*
+Makes a shallow copy of obj using a for...in loop.
+
+We create an empty result object, then loop over obj's keys
+and copy each value into result. Because result is a different
+object from obj, changing result does NOT change obj.
+
+We use the safe hasOwnProperty form so we don't copy
+inherited keys by accident (same pattern as countKeys and pick).
+
+Proof the original is not changed:
+  var original = { a: 1, b: 2 };
+  var copy = copyObject(original);
+  copy.a = 99;
+  console.log(original.a);  // still 1, not 99
+  console.log(copy.a);      // 99
+
+The copy is a new object (copy !== original), so writing
+copy.a only touches the copy. original.a stays 1.
+
+Note: this is a SHALLOW copy. If a value is itself an object
+or array, both original and copy point to the same inner object,
+so editing inside that inner object would show up in both.
+*/
+function copyObject(obj) {
+    var result = {};
+    var key;
+
+    for (key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            result[key] = obj[key];
+        }
+    }
+
+    return result;
+}
+
+var original = { a: 1, b: 2, c: "hello" };
+var copy = copyObject(original);
+
+console.log(copy === original);
+
+copy.a = 99;
+copy.c = "changed";
+
+console.log(original.a);
+console.log(original.c);
+console.log(copy.a); 
+console.log(copy.c);
