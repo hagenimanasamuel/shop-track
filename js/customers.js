@@ -1,9 +1,9 @@
-// var customers = [
-//   { id: "C001", name: "Aline Uwase", email: "aline@example.com", tier: "gold", address: { city: "Kigali", district: "Gasabo" } },
-//   { id: "C002", name: "Eric Mugisha", email: "eric@example.com", tier: "silver", address: { city: "Kigali", district: "Kicukiro" } },
-//   { id: "C003", name: "Diane Ishimwe", email: "  diane@example.com ", tier: "bronze", address: { city: "Musanze" } },
-//   { id: "C004", name: "Patrick Niyonzima", email: "PATRICK@EXAMPLE.COM", tier: "gold" }
-// ];
+var customers = [
+  { id: "C001", name: "Aline Uwase", email: "aline@example.com", tier: "gold", address: { city: "Kigali", district: "Gasabo" } },
+  { id: "C002", name: "Eric Mugisha", email: "eric@example.com", tier: "silver", address: { city: "Kigali", district: "Kicukiro" } },
+  { id: "C003", name: "Diane Ishimwe", email: "  diane@example.com ", tier: "bronze", address: { city: "Musanze" } },
+  { id: "C004", name: "Patrick Niyonzima", email: "PATRICK@EXAMPLE.COM", tier: "gold" }
+];
 
 // var i;
 // for (i = 0; i < customers.length; i++) {
@@ -272,10 +272,37 @@ function pick(obj, keys) {
 // console.log(pick(product, ["id", "stock"]));
 
 
-/*
-Makes a shallow copy of obj using a for...in loop.
 
-We create an empty result object, then loop over obj's keys
+//Makes a shallow copy of obj using a for...in loop.
+function copyObject(obj) {
+    var result = {};
+    var key;
+
+    for (key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            result[key] = obj[key];
+        }
+    }
+
+    return result;
+}
+
+// var original = { a: 1, b: 2, c: "hello" };
+// var copy = copyObject(original);
+
+// console.log(copy === original);
+
+// copy.a = 99;
+// copy.c = "changed";
+
+// console.log(original.a);
+// console.log(original.c);
+// console.log(copy.a); 
+// console.log(copy.c);
+
+/*
+For above function: 
+ We create an empty result object, then loop over obj's keys
 and copy each value into result. Because result is a different
 object from obj, changing result does NOT change obj.
 
@@ -295,29 +322,68 @@ copy.a only touches the copy. original.a stays 1.
 Note: this is a SHALLOW copy. If a value is itself an object
 or array, both original and copy point to the same inner object,
 so editing inside that inner object would show up in both.
-*/
-function copyObject(obj) {
-    var result = {};
-    var key;
+ */
 
-    for (key in obj) {
-        if (Object.prototype.hasOwnProperty.call(obj, key)) {
-            result[key] = obj[key];
+
+//Adds a key to obj whose name is only known at runtime.
+function addKey(obj, key, value) {
+    obj[key] = value;
+}
+
+var product = { id: "P001" };
+
+var dynamicKey = "price";
+addKey(product, dynamicKey, 15000);
+console.log(product);
+
+/*
+We use bracket notation: obj[key] = value.
+With dot notation (obj.key) JavaScript would create a
+key literally named "key". With brackets, JavaScript
+uses the VALUE of the key variable as the key name.
+
+Example:
+  var obj = {};
+  var name = "email";
+  addKey(obj, name, "a@x.com");
+  // obj is now { email: "a@x.com" }
+
+The function modifies obj directly and returns nothing.
+*/
+
+
+
+
+/*
+Finds a customer in the list whose email matches.
+
+We normalize BOTH sides before comparing:
+- the email we are looking for
+- each customer's email in the list
+*/
+function findCustomerByEmail(list, email) {
+    var wanted = normalizeEmail(email);
+    var i;
+
+    for (i = 0; i < list.length; i++) {
+        var current = normalizeEmail(list[i].email);
+        if (current === wanted) {
+            return list[i];
         }
     }
 
-    return result;
+    return null;
 }
 
-var original = { a: 1, b: 2, c: "hello" };
-var copy = copyObject(original);
+/*
 
-console.log(copy === original);
+This way "  PATRICK@EXAMPLE.COM " matches "patrick@example.com".
+Without normalizing both sides, the spaces and uppercase would
+make the comparison fail even though the emails are the same.
 
-copy.a = 99;
-copy.c = "changed";
+We loop over the list and return the first match.
+If nothing matches, we return null.
 
-console.log(original.a);
-console.log(original.c);
-console.log(copy.a); 
-console.log(copy.c);
+*/
+
+console.log(findCustomerByEmail(customers, "aline@example.com"));
