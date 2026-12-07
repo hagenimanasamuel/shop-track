@@ -220,6 +220,41 @@ function countKeys(obj) {
     return count;
 }
 
-console.log(countKeys({ a: 1, b: 2, c: 3 })); 
+// console.log(countKeys({ a: 1, b: 2, c: 3 })); 
 // console.log(countKeys({}));                 
 // console.log(countKeys({ name: "Aline" }));     
+
+
+
+/*
+We want to make a new object that has only the keys
+the caller asked for, taking the values from obj.
+
+We use a loop over the keys array, not over obj,
+because the caller decides which keys they want.
+
+For each requested key:
+- we check that obj really has that key
+  (using the safe hasOwnProperty form from before)
+- if it does, we copy obj[key] into the result
+
+If the key is missing, we skip it. We don't add
+undefined. That way the result only contains real keys.
+
+The original obj is never changed. we only read from it.
+*/
+function pick(obj, keys) {
+    var result = {};
+    var i;
+
+    for (i = 0; i < keys.length; i++) {
+        var key = keys[i];
+
+        // only copy the key if obj actually has it
+        if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            result[key] = obj[key];
+        }
+    }
+
+    return result;
+}
