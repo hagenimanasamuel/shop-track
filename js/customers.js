@@ -419,3 +419,17 @@ function customersByTier(list) {
 }
 
 console.log(customersByTier(customers));
+
+
+
+
+/*
+Turns an object into a JSON text.
+
+The 2 means "put 2 spaces at the start of each line",
+so the output is easy to read instead of one long line.
+*/
+function toJsonString(obj) {
+    return JSON.stringify(obj, null, 2);
+}
+
