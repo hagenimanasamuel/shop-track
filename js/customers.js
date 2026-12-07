@@ -76,9 +76,12 @@ is cleaner because then we work on the real email.
 */
 
 function normalizeEmail(email) {
+    if (typeof email !== "string") {
+        return "";
+    }
     var cleaned = email.trim();
     var lower = cleaned.toLowerCase();
     return lower;
 }
 
-console.log(normalizeEmail("  PATRICK@EXAMPLE.COM "));
+console.log(normalizeEmail(123));
