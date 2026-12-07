@@ -127,4 +127,52 @@ function maskEmail(email) {
     return first + stars + domain;
 }
 
-console.log(maskEmail("aline@example.com"));  
+// console.log(maskEmail("aline@example.com"));  
+
+
+/*
+We want to check three things about the email:
+
+1. It has exactly one @.
+   So indexOf("@") must find one, and lastIndexOf("@")
+   must be the same position. If they differ, there are two @.
+
+2. It has a dot somewhere after the @.
+   So we look at the part after @ and check indexOf(".") on it.
+
+3. It has no spaces at all.
+   So indexOf(" ") must be -1.
+
+We do these checks in a clear order and return false
+as soon as one fails. That way the code reads top to bottom
+like a checklist.
+*/
+function isValidEmail(email) {
+    // must be a string
+    if (typeof email !== "string") {
+        return false;
+    }
+
+    // check 1: no spaces anywhere
+    if (email.indexOf(" ") !== -1) {
+        return false;
+    }
+
+    // check 2: exactly one @
+    var firstAt = email.indexOf("@");
+    var lastAt = email.lastIndexOf("@");
+
+    // no @ at all, or more than one @
+    if (firstAt === -1 || firstAt !== lastAt) {
+        return false;
+    }
+
+    // check 3: at least one dot after the @
+    var afterAt = email.slice(firstAt + 1);
+    if (afterAt.indexOf(".") === -1) {
+        return false;
+    }
+
+    // all checks passed
+    return true;
+}
