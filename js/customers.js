@@ -85,3 +85,46 @@ function normalizeEmail(email) {
 }
 
 console.log(normalizeEmail(123));
+
+/*
+This function hides the name part of an email
+but keeps the first letter and the @domain.
+
+Example: "aline@example.com" -> "a****@example.com"
+
+Steps:
+1. Find where @ is with indexOf("@"). Call it atIndex.
+2. The name part is everything before @, so slice(0, atIndex).
+3. Keep the first letter of the name: name[0].
+4. Count how many stars we need: name.length - 1,
+   because we keep the first letter.
+5. Build the stars with a loop.
+6. The domain part is everything from @ onward: slice(atIndex).
+7. Put first letter + stars + domain together.
+
+If the name is only 1 letter, we show just that letter
+and no stars, because there is nothing to hide.
+*/
+function maskEmail(email) {
+    var atIndex = email.indexOf("@");
+
+    // name is everything before @
+    var name = email.slice(0, atIndex);
+
+    // domain is everything from @ onward
+    var domain = email.slice(atIndex);
+
+    // keep the first letter
+    var first = name[0];
+
+    // build the stars for the rest of the name
+    var stars = "";
+    var i;
+    for (i = 1; i < name.length; i++) {
+        stars = stars + "*";
+    }
+
+    return first + stars + domain;
+}
+
+console.log(maskEmail("aline@example.com"));  
